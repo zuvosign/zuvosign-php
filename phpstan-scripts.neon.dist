@@ -1,0 +1,9 @@
+# The generator reads the untyped OpenAPI document: it is checked at level 8 (every level below "mixed" strictness).
+# The library, its tests and the examples are checked at level max in phpstan.neon.dist.
+parameters:
+    level: 8
+    phpVersion:
+        min: 80100
+        max: 80599
+    paths:
+        - scripts

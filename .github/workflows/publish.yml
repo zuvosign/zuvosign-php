@@ -1,0 +1,47 @@
+name: publish
+
+# Packagist has no upload: it reads the tags of this repository (github.com/zuvosign/zuvosign-php) through its
+# GitHub hook. This workflow runs when a release is published and checks that the tag is the library's version and
+# that everything passes, so a broken tag is seen at once. If it fails, delete the release and the tag before
+# Packagist users install it, fix, and release a new patch version.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  release-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: packagist
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: "8.4"
+          extensions: curl
+          coverage: none
+          tools: composer:v2
+      - name: The tag is the library's version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="$(php -r 'require "src/Version.php"; echo ZuvoSign\Version::VERSION;')"
+          test "${TAG#v}" = "$version"
+          grep -q "^## $version " CHANGELOG.md
+      - run: composer validate --strict
+      - run: composer update --no-interaction --no-progress --prefer-dist --prefer-stable
+      - run: php scripts/generate.php --check
+      - run: vendor/bin/phpcs
+      - run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+      - run: vendor/bin/phpstan analyse --no-progress -c phpstan-scripts.neon.dist
+      - run: vendor/bin/phpunit --testsuite unit
+      - name: What Composer users will download
+        run: |
+          git archive --format=tar HEAD | tar -t | sort > files.txt
+          cat files.txt
+          ! grep -E '^(tests|scripts|examples|\.github)/' files.txt

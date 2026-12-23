@@ -1,0 +1,15 @@
+parameters:
+    level: max
+    phpVersion:
+        min: 80100
+        max: 80599
+    paths:
+        - src
+        - tests
+        - examples
+    excludePaths:
+        - tests/Mock/router.php (?)
+        - examples/laravel
+    treatPhpDocTypesAsCertain: false
+    # A client's getters (getLastResponse) change after each call.
+    rememberPossiblyImpureFunctionValues: false
