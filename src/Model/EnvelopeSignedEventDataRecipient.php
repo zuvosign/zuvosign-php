@@ -12,14 +12,17 @@ namespace ZuvoSign\Model;
  */
 final class EnvelopeSignedEventDataRecipient extends Model
 {
-    public const KEYS = ['id'];
+    public const KEYS = ['id', 'delivery'];
 
     /**
      * @param string $id
+     * @param string|null $delivery
      * @param array<string, mixed> $extra keys this version does not know yet
      */
     public function __construct(
         public readonly string $id,
+        /** Only for a person who signs in person on the sender's device. One of 'in_person'. */
+        public readonly ?string $delivery = null,
         public readonly array $extra = [],
     ) {
     }
@@ -31,6 +34,7 @@ final class EnvelopeSignedEventDataRecipient extends Model
 
         return new self(
             id: self::str($data, 'id', $extra) ?? '',
+            delivery: self::str($data, 'delivery', $extra),
             extra: $extra,
         );
     }
@@ -40,6 +44,7 @@ final class EnvelopeSignedEventDataRecipient extends Model
     {
         return self::export([
             'id' => $this->id,
-        ], [], $this->extra);
+            'delivery' => $this->delivery,
+        ], ['delivery'], $this->extra);
     }
 }

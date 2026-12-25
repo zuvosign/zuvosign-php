@@ -44,7 +44,7 @@ final class Recipient extends Model
         public readonly int|float $order,
         /** One of 'waiting', 'sent', 'viewed', 'signed', 'declined', 'reassigned'. */
         public readonly string $status,
-        /** One of 'email', 'embedded'. */
+        /** One of 'email', 'embedded', 'in_person'. */
         public readonly string $delivery,
         public readonly bool $isTurn,
         public readonly ?string $language = null,

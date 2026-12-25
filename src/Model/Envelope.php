@@ -12,7 +12,7 @@ namespace ZuvoSign\Model;
  */
 final class Envelope extends Model
 {
-    public const KEYS = ['id', 'object', 'mode', 'title', 'status', 'held', 'scheduled_at', 'sequential', 'expires_in_days', 'reminder_days', 'created_at', 'sent_at', 'expires_at', 'completed_at', 'void_reason', 'sealed', 'external_id', 'metadata', 'documents', 'recipients', 'fields'];
+    public const KEYS = ['id', 'object', 'mode', 'title', 'status', 'held', 'scheduled_at', 'sequential', 'expires_in_days', 'reminder_days', 'notify', 'expiry_warning_days', 'reminder_hour', 'created_at', 'sent_at', 'expires_at', 'completed_at', 'void_reason', 'sealed', 'external_id', 'metadata', 'documents', 'signed_with_signers', 'recipients', 'fields', 'labels'];
 
     /**
      * @param string $id
@@ -28,14 +28,19 @@ final class Envelope extends Model
      * @param bool $sealed
      * @param array<string, string> $metadata
      * @param list<EnvelopeDocument> $documents
+     * @param bool $signedWithSigners signed_with_signers
      * @param list<Recipient> $recipients
      * @param list<EnvelopeField> $fields
      * @param string|null $scheduledAt scheduled_at
+     * @param string|null $notify
+     * @param int|float|null $expiryWarningDays expiry_warning_days
+     * @param int|float|null $reminderHour reminder_hour
      * @param string|null $sentAt sent_at
      * @param string|null $expiresAt expires_at
      * @param string|null $completedAt completed_at
      * @param string|null $voidReason void_reason
      * @param string|null $externalId external_id
+     * @param list<EnvelopeLabel>|null $labels
      * @param array<string, mixed> $extra keys this version does not know yet
      */
     public function __construct(
@@ -57,14 +62,24 @@ final class Envelope extends Model
         public readonly bool $sealed,
         public readonly array $metadata,
         public readonly array $documents,
+        /** true: the envelope was sent with sender_copy false, so the signed file went only to the people who signed (signed_available stays false for you). */
+        public readonly bool $signedWithSigners,
         public readonly array $recipients,
         public readonly array $fields,
         public readonly ?string $scheduledAt = null,
+        /** Present once sender notices are open. null: the account's choice. One of 'each', 'done', 'never'. */
+        public readonly ?string $notify = null,
+        /** Present once sender notices are open. null: the account's choice. */
+        public readonly int|float|null $expiryWarningDays = null,
+        /** Present once sender notices are open. null: the account's choice. */
+        public readonly int|float|null $reminderHour = null,
         public readonly ?string $sentAt = null,
         public readonly ?string $expiresAt = null,
         public readonly ?string $completedAt = null,
         public readonly ?string $voidReason = null,
         public readonly ?string $externalId = null,
+        /** The envelope's labels, private to your account or team. Present while labels are turned on for your account. */
+        public readonly ?array $labels = null,
         public readonly array $extra = [],
     ) {
     }
@@ -85,6 +100,9 @@ final class Envelope extends Model
             sequential: self::bool($data, 'sequential', $extra) ?? false,
             expiresInDays: self::num($data, 'expires_in_days', $extra) ?? 0,
             reminderDays: self::nums($data, 'reminder_days', $extra) ?? [],
+            notify: self::str($data, 'notify', $extra),
+            expiryWarningDays: self::num($data, 'expiry_warning_days', $extra),
+            reminderHour: self::num($data, 'reminder_hour', $extra),
             createdAt: self::str($data, 'created_at', $extra) ?? '',
             sentAt: self::str($data, 'sent_at', $extra),
             expiresAt: self::str($data, 'expires_at', $extra),
@@ -94,8 +112,10 @@ final class Envelope extends Model
             externalId: self::str($data, 'external_id', $extra),
             metadata: self::strMap($data, 'metadata', $extra) ?? [],
             documents: self::models($data, 'documents', $extra, EnvelopeDocument::class) ?? [],
+            signedWithSigners: self::bool($data, 'signed_with_signers', $extra) ?? false,
             recipients: self::models($data, 'recipients', $extra, Recipient::class) ?? [],
             fields: self::models($data, 'fields', $extra, EnvelopeField::class) ?? [],
+            labels: self::models($data, 'labels', $extra, EnvelopeLabel::class),
             extra: $extra,
         );
     }
@@ -114,6 +134,9 @@ final class Envelope extends Model
             'sequential' => $this->sequential,
             'expires_in_days' => $this->expiresInDays,
             'reminder_days' => $this->reminderDays,
+            'notify' => $this->notify,
+            'expiry_warning_days' => $this->expiryWarningDays,
+            'reminder_hour' => $this->reminderHour,
             'created_at' => $this->createdAt,
             'sent_at' => $this->sentAt,
             'expires_at' => $this->expiresAt,
@@ -123,8 +146,10 @@ final class Envelope extends Model
             'external_id' => $this->externalId,
             'metadata' => $this->metadata,
             'documents' => $this->documents,
+            'signed_with_signers' => $this->signedWithSigners,
             'recipients' => $this->recipients,
             'fields' => $this->fields,
-        ], [], $this->extra);
+            'labels' => $this->labels,
+        ], ['notify', 'expiry_warning_days', 'reminder_hour', 'labels'], $this->extra);
     }
 }

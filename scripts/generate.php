@@ -76,6 +76,12 @@ const NAMES = [
     'postContacts' => ['contacts', 'create'],
     'deleteContactsById' => ['contacts', 'delete'],
     'getBrand' => ['brand', 'get'],
+    // Documents organiser (23 Dec 2026): labels, turned on per account (joined in zs-join-dec23).
+    'getLabels' => ['labels', 'list'],
+    'postLabels' => ['labels', 'create'],
+    'patchLabelsById' => ['labels', 'update'],
+    'deleteLabelsById' => ['labels', 'delete'],
+    'postEnvelopesByIdLabels' => ['envelopes', 'set_labels'],
 ];
 
 function pascal(string $s): string

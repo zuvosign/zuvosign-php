@@ -20,7 +20,8 @@ final class ModelTest extends TestCase
             'scheduled_at' => null, 'sequential' => true, 'expires_in_days' => 30, 'reminder_days' => [2, 5], 'created_at' => '2026-12-20T10:00:00.000Z',
             'sent_at' => null, 'expires_at' => null, 'completed_at' => null, 'void_reason' => null, 'sealed' => false, 'external_id' => 'PO-7',
             'metadata' => ['unit' => '4B'],
-            'documents' => [['index' => 0, 'file_name' => 'lease.pdf', 'page_count' => 2, 'page_sizes' => [[612, 792], [595.28, 841.89]], 'sha256' => 'ab', 'signed_sha256' => null, 'signed_available' => false]],
+            'documents' => [['index' => 0, 'file_name' => 'lease.pdf', 'page_count' => 2, 'page_sizes' => [[612, 792], [595.28, 841.89]], 'sha256' => 'ab', 'signed_sha256' => null, 'signed_available' => false, 'certificate_number' => null]],
+            'signed_with_signers' => false,
             'recipients' => [['id' => 'rcp_1', 'object' => 'recipient', 'name' => 'Mia Chen', 'email' => 'mia.chen@example.com', 'role' => 'signer', 'order' => 1, 'status' => 'waiting', 'delivery' => 'email', 'language' => null, 'is_turn' => true, 'sent_at' => null, 'viewed_at' => null, 'signed_at' => null, 'declined_at' => null, 'decline_reason' => null, 'delivery_problem' => null]],
             'fields' => [],
         ];

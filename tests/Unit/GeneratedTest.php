@@ -62,9 +62,9 @@ final class GeneratedTest extends TestCase
         self::assertSame(\file_get_contents($upstream), \file_get_contents(self::root() . '/openapi.json'));
     }
 
-    public function testFortyEightOperationsEachWithATypedMethod(): void
+    public function testFiftyThreeOperationsEachWithATypedMethod(): void
     {
-        self::assertCount(48, Operations::ALL);
+        self::assertCount(53, Operations::ALL);
         $client = new ZuvoSign(self::fakeKey());
         foreach (Operations::ALL as $id => $op) {
             $target = $op['resource'] === 'client' ? $client : $client->{$op['resource']};
@@ -86,7 +86,7 @@ final class GeneratedTest extends TestCase
             self::markTestSkipped('outside the ZuvoSign repository there is no Python library to compare with');
         }
         \preg_match_all('/"(\w+)": \("(\w+)", "(\w+)"\),/', (string) \file_get_contents($py), $m, \PREG_SET_ORDER);
-        self::assertCount(48, $m);
+        self::assertCount(53, $m); // 48 + the five label operations of the documents organiser (zs-join-dec23)
         $camel = static fn (string $s): string => \lcfirst(\str_replace(' ', '', \ucwords(\str_replace('_', ' ', $s))));
         foreach ($m as [, $id, $res, $name]) {
             self::assertArrayHasKey($id, Operations::ALL);

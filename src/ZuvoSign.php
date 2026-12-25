@@ -20,6 +20,7 @@ use ZuvoSign\Model\VerifyResponse;
 use ZuvoSign\Resource\Brand;
 use ZuvoSign\Resource\Contacts;
 use ZuvoSign\Resource\Envelopes;
+use ZuvoSign\Resource\Labels;
 use ZuvoSign\Resource\Events;
 use ZuvoSign\Resource\Recipients;
 use ZuvoSign\Resource\Team;
@@ -51,6 +52,7 @@ final class ZuvoSign
     public readonly Usage $usage;
     public readonly Team $team;
     public readonly Contacts $contacts;
+    public readonly Labels $labels;
     public readonly Brand $brand;
 
     private readonly Core $core;
@@ -104,6 +106,7 @@ final class ZuvoSign
         $this->usage = new Usage($this->core);
         $this->team = new Team($this->core);
         $this->contacts = new Contacts($this->core);
+        $this->labels = new Labels($this->core);
         $this->brand = new Brand($this->core);
     }
 

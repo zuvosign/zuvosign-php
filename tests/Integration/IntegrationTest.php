@@ -17,7 +17,7 @@ use ZuvoSign\ZuvoSign;
  * local API and set them):
  *
  *     ZUVOSIGN_TEST_BASE_URL   for example http://127.0.0.1:4000
- *     ZUVOSIGN_TEST_KEY        a test key (zs_test_...) with the read, write, send and webhooks scopes
+ *     ZUVOSIGN_TEST_KEY        a test key (zs_test_...) with the read, files, write, send and webhooks scopes
  *     ZUVOSIGN_TEST_PDF        a path to a PDF (one page or more)
  *     ZUVOSIGN_TEST_OUT        optional: a folder; the webhook secret is written to php-secret.txt in it
  *

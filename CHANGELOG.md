@@ -1,5 +1,10 @@
 # Changelog
 
+## Not released yet
+
+- `$client->labels` (list, create, update, delete) and `$client->envelopes->setLabels()`: the documents organiser's labels, open
+  while labels are turned on for your account. Recipients carry the new phone and text fields of the API.
+
 ## 0.1.0 (23 Dec 2026)
 
 - First version: the `ZuvoSign\ZuvoSign` client, built from the API's OpenAPI document, for PHP 8.1 and newer.

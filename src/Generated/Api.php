@@ -66,9 +66,11 @@ final class Api
         'no_signer',
         'no_room',
         'send_and_send_at',
+        'signed_file_with_signers',
         'auto_fields_off',
         'auto_fields_and_fields',
         'text_tags_off',
+        'sender_notices_off',
         'field_recipient',
         'field_position',
         'witness_for',
@@ -125,5 +127,11 @@ final class Api
         'webhooks_paused',
         'webhooks_unavailable',
         'embedded_unavailable',
+        'organiser_off',
+        'label_exists',
+        'label_limit',
+        'label_name',
+        'label_color',
+        'label_not_yours',
     ];
 }

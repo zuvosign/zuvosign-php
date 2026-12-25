@@ -22,6 +22,10 @@ namespace ZuvoSign\Generated;
  *     language?: 'en'|'de'|'fr'|'es'|'pt-br'|'nl'|'it'|'pl'|'tr'|'ja'|'ko',
  *     access_code?: string,
  *     email_code?: bool,
+ *     phone?: string,
+ *     sms_code?: bool,
+ *     sms_link?: bool,
+ *     sms_consent?: bool,
  *     witness_for?: int,
  *     delivery?: 'email'|'embedded',
  * }
@@ -67,6 +71,9 @@ namespace ZuvoSign\Generated;
  *     date_format?: 'YYYY-MM-DD'|'DD/MM/YYYY'|'MM/DD/YYYY'|'D MMMM YYYY',
  *     external_id?: string,
  *     metadata?: array<string, string>,
+ *     notify?: 'each'|'done'|'never'|null,
+ *     expiry_warning_days?: int|null,
+ *     reminder_hour?: int|null,
  *     documents?: list<EnvelopesCreateParamsDocument>,
  *     recipients?: list<EnvelopesCreateParamsRecipient>,
  *     fields?: list<EnvelopesCreateParamsField>,
@@ -76,6 +83,7 @@ namespace ZuvoSign\Generated;
  *     send?: bool,
  *     send_at?: string,
  *     send_zone?: string,
+ *     sender_copy?: bool,
  * }
  *
  * Query of GET /v1/envelopes.
@@ -86,6 +94,12 @@ namespace ZuvoSign\Generated;
  *     external_id?: string,
  *     created_after?: string,
  *     created_before?: string,
+ *     label?: string,
+ *     sent_after?: string,
+ *     sent_before?: string,
+ *     completed_after?: string,
+ *     completed_before?: string,
+ *     person?: string,
  * }
  *
  * Body of PATCH /v1/envelopes/{id}.
@@ -100,6 +114,9 @@ namespace ZuvoSign\Generated;
  *     date_format?: 'YYYY-MM-DD'|'DD/MM/YYYY'|'MM/DD/YYYY'|'D MMMM YYYY',
  *     external_id?: string,
  *     metadata?: array<string, string>,
+ *     notify?: 'each'|'done'|'never'|null,
+ *     expiry_warning_days?: int|null,
+ *     reminder_hour?: int|null,
  * }
  *
  * Body of POST /v1/envelopes/{id}/documents.
@@ -117,6 +134,10 @@ namespace ZuvoSign\Generated;
  *     language?: 'en'|'de'|'fr'|'es'|'pt-br'|'nl'|'it'|'pl'|'tr'|'ja'|'ko',
  *     access_code?: string,
  *     email_code?: bool,
+ *     phone?: string,
+ *     sms_code?: bool,
+ *     sms_link?: bool,
+ *     sms_consent?: bool,
  *     witness_for?: int,
  *     delivery?: 'email'|'embedded',
  * }
@@ -223,6 +244,7 @@ namespace ZuvoSign\Generated;
  *     prefill?: array<string, string>,
  *     external_id?: string,
  *     metadata?: array<string, string>,
+ *     sender_copy?: bool,
  * }
  *
  * @phpstan-type TemplatesBulkSendParamsRowPeopleItem array{
@@ -317,6 +339,24 @@ namespace ZuvoSign\Generated;
  *     name: string,
  *     email: string,
  *     company?: string,
+ * }
+ *
+ * Body of POST /v1/labels.
+ * @phpstan-type LabelsCreateParams array{
+ *     name: string,
+ *     color?: 'gray'|'blue'|'green'|'yellow'|'orange'|'red'|'purple'|'pink',
+ * }
+ *
+ * Body of PATCH /v1/labels/{id}.
+ * @phpstan-type LabelsUpdateParams array{
+ *     name?: string,
+ *     color?: 'gray'|'blue'|'green'|'yellow'|'orange'|'red'|'purple'|'pink',
+ * }
+ *
+ * Body of POST /v1/envelopes/{id}/labels.
+ * @phpstan-type EnvelopesSetLabelsParams array{
+ *     add?: list<string>,
+ *     remove?: list<string>,
  * }
  *
  * @internal

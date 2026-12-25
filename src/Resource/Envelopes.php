@@ -29,6 +29,7 @@ use ZuvoSign\Model\EnvelopesListResponse;
  * @phpstan-import-type EnvelopesRemindParams from Params
  * @phpstan-import-type EnvelopesDownloadParams from Params
  * @phpstan-import-type EnvelopesEmbeddedSigningParams from Params
+ * @phpstan-import-type EnvelopesSetLabelsParams from Params
  */
 final class Envelopes extends Resource
 {
@@ -209,5 +210,15 @@ final class Envelopes extends Resource
             null,
             $idempotencyKey,
         );
+    }
+
+    /**
+     * Sets an envelope's labels (the documents organiser; turned on per account). Give 'add' => [label ids] and or 'remove' => [label ids].
+     *
+     * @param EnvelopesSetLabelsParams $params
+     */
+    public function setLabels(string $id, array $params, ?string $idempotencyKey = null): Envelope
+    {
+        return $this->core->model(Envelope::class, 'postEnvelopesByIdLabels', ['id' => $id], null, $params, null, $idempotencyKey);
     }
 }

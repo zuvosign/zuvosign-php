@@ -12,7 +12,7 @@ namespace ZuvoSign\Model;
  */
 final class EnvelopeDocument extends Model
 {
-    public const KEYS = ['index', 'file_name', 'page_count', 'page_sizes', 'sha256', 'signed_sha256', 'signed_available'];
+    public const KEYS = ['index', 'file_name', 'page_count', 'page_sizes', 'sha256', 'signed_sha256', 'signed_available', 'certificate_number'];
 
     /**
      * @param int|float $index
@@ -22,6 +22,7 @@ final class EnvelopeDocument extends Model
      * @param string $sha256
      * @param bool $signedAvailable signed_available
      * @param string|null $signedSha256 signed_sha256
+     * @param string|null $certificateNumber certificate_number
      * @param array<string, mixed> $extra keys this version does not know yet
      */
     public function __construct(
@@ -32,6 +33,8 @@ final class EnvelopeDocument extends Model
         public readonly string $sha256,
         public readonly bool $signedAvailable,
         public readonly ?string $signedSha256 = null,
+        /** The number on the certificate of completion (ZV-E-...), once finished. */
+        public readonly ?string $certificateNumber = null,
         public readonly array $extra = [],
     ) {
     }
@@ -49,6 +52,7 @@ final class EnvelopeDocument extends Model
             sha256: self::str($data, 'sha256', $extra) ?? '',
             signedSha256: self::str($data, 'signed_sha256', $extra),
             signedAvailable: self::bool($data, 'signed_available', $extra) ?? false,
+            certificateNumber: self::str($data, 'certificate_number', $extra),
             extra: $extra,
         );
     }
@@ -64,6 +68,7 @@ final class EnvelopeDocument extends Model
             'sha256' => $this->sha256,
             'signed_sha256' => $this->signedSha256,
             'signed_available' => $this->signedAvailable,
+            'certificate_number' => $this->certificateNumber,
         ], [], $this->extra);
     }
 }
