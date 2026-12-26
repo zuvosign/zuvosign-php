@@ -892,4 +892,6 @@ function main(array $argv, string $root, string $upstream, string $copy): int
     return 0;
 }
 
-exit(main($argv, $root, $upstream, $copy));
+/** @var list<string> $args */
+$args = $_SERVER['argv'] ?? [];
+exit(main($args, $root, $upstream, $copy));

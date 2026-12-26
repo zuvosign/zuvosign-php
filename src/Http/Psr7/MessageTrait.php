@@ -137,7 +137,7 @@ trait MessageTrait
                 throw new \InvalidArgumentException('A header value is text.');
             }
             $v = \trim((string) $v, " \t");
-            if (\preg_match("/[\r\n\0]/", $v) === 1) {
+            if (\preg_match('/[\r\n\x00]/', $v) === 1) {
                 throw new \InvalidArgumentException('A header value has no line breaks.');
             }
             $out[] = $v;
